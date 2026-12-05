@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using RavenSDK.Levels;
 
 namespace RavenSDK;
 
@@ -48,6 +49,11 @@ public class GameObject : IExecutable
     private HashSet<Component> components = new HashSet<Component>();
     
     #endregion
+
+    /// <summary>
+    /// Reference to the level this object is in
+    /// </summary>
+    public Level LevelOwner { get; private set; }
     
     public GameObject(string name = "GameObject")
     {
@@ -270,6 +276,9 @@ public class GameObject : IExecutable
     }
     
     #endregion
+
+    public void SetLevelOwner(Level level)
+        => LevelOwner = level;
     
     #region Hierarchy
 
