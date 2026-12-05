@@ -34,8 +34,10 @@ public class Engine : Singleton<Engine>
     public Window GameWindow { get; private set; }
     
     #region Singleton
-    public LevelManager LvlManager { get; private set; }
+    public LevelManager LvlManager { get; private set; } 
     #endregion
+    
+    public CameraComponent RenderCamera { get; set; }
     
     
     public void Initialize(Window window)
@@ -74,8 +76,13 @@ public class Engine : Singleton<Engine>
 
             Raylib.BeginDrawing();
             Raylib.ClearBackground(ClearColor.ToRL());
-            
-            // TODO: Render
+
+            if (RenderCamera != null)
+            {
+                Raylib.BeginMode3D(RenderCamera.camera);
+                rendering?.Invoke();
+                Raylib.EndMode3D();
+            }
 
             drawing?.Invoke();
             

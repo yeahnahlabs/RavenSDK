@@ -54,10 +54,9 @@ public static class Program
 
     public class TestComponent : Component, IExecutable
     {
-        
-        public void OnDraw()
+        public void OnRender()
         {
-            Raven.DrawText("Hello, World!", Transform, 32, Color.White);
+            
         }
     }
 }

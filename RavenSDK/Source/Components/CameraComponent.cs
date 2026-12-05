@@ -14,7 +14,7 @@ public enum CameraProjectionEnum
 
 public class CameraComponent : Component, IExecutable
 {
-    private Camera camera;
+    public Camera camera;
 
     public float FieldOfView
     {
@@ -54,6 +54,12 @@ public class CameraComponent : Component, IExecutable
 
     public virtual void OnUpdate(float deltaTime)
     {
-        
+        camera.Position = Transform.Position;
+    }
+
+    public void SetAsRenderCamera()
+    {
+        if (Engine.Instance != null)
+            Engine.Instance.RenderCamera = this;
     }
 }
