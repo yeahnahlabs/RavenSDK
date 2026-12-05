@@ -13,7 +13,7 @@ namespace RavenSDK.Levels
 
         public virtual void OnStart()
         {
-            
+            HasStarted = true;
         }
 
         public virtual void OnUpdate(float deltaTime)
