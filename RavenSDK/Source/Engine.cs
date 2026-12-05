@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Numerics;
+using RavenSDK.Levels;
 using Raylib_cs;
 
 namespace RavenSDK;
@@ -32,6 +33,10 @@ public class Engine : Singleton<Engine>
     /// </summary>
     public Window GameWindow { get; private set; }
     
+    #region Singleton
+    public LevelManager LvlManager { get; private set; }
+    #endregion
+    
     
     public void Initialize(Window window)
     {
@@ -49,6 +54,9 @@ public class Engine : Singleton<Engine>
             return;
         }
 
+        LvlManager = new LevelManager();
+        initialized += LvlManager.Initialize;
+        
         IsRunning = true;
         initialized?.Invoke();
     }
@@ -66,8 +74,6 @@ public class Engine : Singleton<Engine>
 
             Raylib.BeginDrawing();
             Raylib.ClearBackground(ClearColor.ToRL());
-            
-            Raven.DrawText("Hello, World", new Vector2(300, 300), 32, Color.White);
             
             // TODO: Render
 
