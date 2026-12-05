@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using RavenSDK.Debug;
 using RavenSDK.Levels;
 
 namespace RavenSDK;
@@ -17,8 +18,8 @@ public class GameObject : IExecutable
     public string Name { get; set; }
 
     #region Game State
-    
-    public bool IsActive { get; protected set; }
+
+    public bool IsActive { get; protected set; } = true;
     public bool HasStarted { get; private set; }
     public bool HasInitialized { get; private set; }
     
@@ -80,6 +81,7 @@ public class GameObject : IExecutable
     public virtual void OnUpdate(float deltaTime)
     {
         UpdateComponents(deltaTime);
+        Logger.Log(this, "GameObject is updating", Logger.LogTypeEnum.Info);
     }
 
     public virtual void OnFixedUpdate(float deltaTime, float fixedStep)
@@ -115,11 +117,12 @@ public class GameObject : IExecutable
         {
             if (!component.HasInitialized)
             {
+                component.SetOwner(this);
                 component.Initialize();
             }
 
-            if (component.Enabled)
-                component.OnEnable();
+            if (!component.Enabled)
+                component.Enable();
 
             return true;
         }
@@ -133,20 +136,20 @@ public class GameObject : IExecutable
     /// <typeparam name="T">The type of component to create & add</typeparam>
     /// <returns>The created component, otherwise null
     /// </returns>
-    public T? AddComponent<T>() where T : Component, new()
+    public T AddComponent<T>() where T : Component, new()
     {
         T component = new T();
         if (components.Add(component))
         {
+            component.SetOwner(this);
             component.Initialize();
-            component.OnEnable();
+            component.Enable();
             return component;
         }
 
         return null;
     }
-
-
+    
     /// <summary>
     /// Removes the given component from this game object
     /// and destroys if flagged

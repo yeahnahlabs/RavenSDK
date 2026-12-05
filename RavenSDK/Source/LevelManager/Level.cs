@@ -97,6 +97,87 @@ namespace RavenSDK.Levels
         }
 
         /// <summary>
+        /// Creates the game object and adds the given components
+        /// </summary>
+        /// <param name="name">Name of the game object</param>
+        /// <returns>The created game object</returns>
+        public GameObject CreateAndRegister(string name = "GameObject")
+        {
+            GameObject go = new GameObject(name);
+            levelObjects.Add(go);
+            go.Initialize();
+            go.SetLevelOwner(this);
+            return go;
+        }
+
+        
+        /// <summary>
+        /// Creates the game object and adds the given components
+        /// </summary>
+        /// <param name="name">Name of the game object</param>
+        /// <typeparam name="T">Type of component 1</typeparam>
+        /// <returns>The created game object</returns>
+        public GameObject CreateAndRegister<T>(string name = "GameObject") where T : Component, new()
+        {
+            GameObject go = new GameObject(name);
+            levelObjects.Add(go);
+            go.Initialize();
+            go.SetLevelOwner(this);
+            if(!go.AddComponent(new T()))
+                Logger.Log(this, $"Failed to add component to game object [{go.Name}]", Logger.LogTypeEnum.Warning);
+            return go;
+        }
+
+        
+        /// <summary>
+        /// Creates the game object and adds the given components
+        /// </summary>
+        /// <param name="name">Name of the game object</param>
+        /// <typeparam name="T1">Type of component 1</typeparam>
+        /// <typeparam name="T2">Type of component 2</typeparam>
+        /// <returns>The created game object</returns>
+        public GameObject CreateAndRegister<T1, T2>(string name = "GameObject") where T1 : Component, new() where T2 : Component, new()
+        {
+            GameObject go = new GameObject(name);
+            levelObjects.Add(go);
+            go.Initialize();
+            go.SetLevelOwner(this);
+            if(!go.AddComponent(new T1()))
+                Logger.Log(this, $"Failed to add component to game object [{go.Name}]", Logger.LogTypeEnum.Warning);
+            
+            if(!go.AddComponent(new T2()))
+                Logger.Log(this, $"Failed to add component to game object [{go.Name}]", Logger.LogTypeEnum.Warning);
+
+            return go;
+        }
+
+        /// <summary>
+        /// Creates the game object and adds the given components
+        /// </summary>
+        /// <param name="name">Name of the game object</param>
+        /// <typeparam name="T1">Type of component 1</typeparam>
+        /// <typeparam name="T2">Type of component 2</typeparam>
+        /// <typeparam name="T3">Type of component 3</typeparam>
+        /// <returns>The created game object</returns>
+        public GameObject CreateAndRegister<T1, T2, T3>(string name = "GameObject") where T1 : Component, new() where T2 : Component, new() where T3 : Component, new()
+        {
+            GameObject go = new GameObject(name);
+            levelObjects.Add(go);
+            go.Initialize();
+            go.SetLevelOwner(this);
+            
+            if(!go.AddComponent(new T1()))
+                Logger.Log(this, $"Failed to add component to game object [{go.Name}]", Logger.LogTypeEnum.Warning);
+            
+            if(!go.AddComponent(new T2()))
+                Logger.Log(this, $"Failed to add component to game object [{go.Name}]", Logger.LogTypeEnum.Warning);
+            
+            if(!go.AddComponent(new T3()))
+                Logger.Log(this, $"Failed to add component to game object [{go.Name}]", Logger.LogTypeEnum.Warning);
+            return go;
+        }
+
+        /// <summary>
         /// Removes the given object from the scene
         /// </summary>
         /// <param name="target">The object to remove</param>
