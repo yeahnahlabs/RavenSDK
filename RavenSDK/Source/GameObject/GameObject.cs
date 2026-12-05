@@ -84,7 +84,6 @@ public class GameObject : IExecutable
     public virtual void OnUpdate(float deltaTime)
     {
         UpdateComponents(deltaTime);
-        Logger.Log(this, "GameObject is updating", Logger.LogTypeEnum.Info);
     }
 
     public virtual void OnFixedUpdate(float deltaTime, float fixedStep)
