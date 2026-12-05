@@ -1,0 +1,217 @@
+﻿using System.Collections.Generic;
+
+namespace RavenSDK;
+
+
+public class GameObject : IExecutable
+{
+    /// <summary>
+    /// The ID of the game object
+    /// </summary>
+    public string  ObjectId { get; }
+    
+    /// <summary>
+    /// The name of the game object
+    /// </summary>
+    public string Name { get; set; }
+
+    #region Game State
+    
+    public bool IsActive { get; protected set; }
+    public bool HasStarted { get; private set; }
+    public bool HasInitialized { get; private set; }
+    
+    
+    #endregion
+    
+    #region Hierarchy Values
+    
+    /// <summary>
+    /// Game object this is a child of
+    /// </summary>
+    public GameObject? Parent { get; protected set; }
+    
+    /// <summary>
+    /// List of all the child game objects
+    /// </summary>
+    private HashSet<GameObject> children = new HashSet<GameObject>();
+    
+    /// <summary>
+    /// Getter for the children
+    /// </summary>
+    public GameObject[] Children => children.ToArray();
+    
+    #endregion
+    
+    #region Components Values
+
+    private HashSet<Component> components = new HashSet<Component>();
+    
+    #endregion
+    
+    public GameObject(string name = "GameObject")
+    {
+        ObjectId = Guid.NewGuid().ToString();
+        Name = name;
+    }
+
+    public GameObject(string id, string name)
+    {
+        ObjectId = id;
+        Name = name;
+    }
+
+    public virtual void Initialize()
+    {
+        HasInitialized = true;
+    }
+
+    public virtual void OnStart()
+    {
+        HasStarted = true;
+    }
+    
+    #region Components
+
+    /// <summary>
+    /// Adds the given component to this game object
+    /// </summary>
+    /// <param name="component">The component to add</param>
+    /// <returns>True if the component was added</returns>
+    public bool AddComponent(Component component)
+    {
+        if (components.Add(component))
+        {
+            if (!component.HasInitialized)
+            {
+                component.Initialize();
+            }
+
+            if (component.Enabled)
+                component.OnEnable();
+
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Creates and adds component of the given type
+    /// </summary>
+    /// <typeparam name="T">The type of component to create & add</typeparam>
+    /// <returns>The created component, otherwise null
+    /// </returns>
+    public T? AddComponent<T>() where T : Component, new()
+    {
+        T component = new T();
+        if (components.Add(component))
+        {
+            component.Initialize();
+            component.OnEnable();
+            return component;
+        }
+
+        return null;
+    }
+
+
+    /// <summary>
+    /// Removes the given component from this game object
+    /// and destroys if flagged
+    /// </summary>
+    /// <param name="component">The component to remove</param>
+    /// <param name="destroy">True to destroy the game object, 0therwise false</param>
+    /// <returns>True if the component was removed, otherwise false</returns>
+    public bool RemoveComponent(Component component, bool destroy = true)
+    {
+        if (components.Remove(component))
+        {
+            component.Disable();
+            if (destroy)
+                ((IExecutable)component).OnDestroy();
+
+            return true;
+        }
+
+        return false;
+    }
+
+
+    /// <summary>
+    /// Finds and removes the first component of the given type
+    /// </summary>
+    /// <param name="destroy">True to destroy the component</param>
+    /// <typeparam name="T">The type of component to remove</typeparam>
+    /// <returns>True if the component was removed, otherwise false</returns>
+    public bool RemoveComponent<T>(bool destroy = true) where T : Component
+    {
+        T target = GetComponent<T>();
+        if (target != null && components.Remove(target))
+        {
+            target.Disable();
+            if(destroy)
+                ((IExecutable)target).OnDestroy();
+
+            return true;
+        }
+
+        return false;
+    }
+
+    
+    /// <summary>
+    /// Gets the component of the given type
+    /// </summary>
+    /// <typeparam name="T">Type of component to get</typeparam>
+    /// <returns></returns>
+    public T? GetComponent<T>() where T : Component
+    {
+        if (components.Count > 0)
+        {
+            foreach(Component comp in components)
+            {
+                if (comp is T target)
+                    return target;
+            }
+        }
+
+        return null;
+    }
+    
+    #endregion
+    
+    #region Hierarchy
+
+    /// <summary>
+    /// Sets the parent of this game object
+    /// </summary>
+    /// <param name="parent">The new parent of this GameObject</param>
+    public void SetParent(GameObject? parent)
+    {
+        Parent?.RemoveChild(this);
+        Parent = parent;
+        Parent?.AddChild(this);
+    }
+
+    /// <summary>
+    /// Adds the given GameObject as a child
+    /// </summary>
+    /// <param name="child">The child to add</param>
+    protected void AddChild(GameObject child)
+    {
+        children.Add(child);
+    }
+
+    /// <summary>
+    /// Removes the given GameObject as a child
+    /// </summary>
+    /// <param name="child">The child to remove</param>
+    protected void RemoveChild(GameObject child)
+    {
+        if (children.Contains(child))
+            children.Remove(child);
+    }
+    
+    #endregion
+}
