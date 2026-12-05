@@ -70,7 +70,32 @@ public class GameObject : IExecutable
     {
         HasStarted = true;
     }
-    
+
+    public virtual void OnUpdate(float deltaTime)
+    {
+        UpdateComponents(deltaTime);
+    }
+
+    public virtual void OnFixedUpdate(float deltaTime, float fixedStep)
+    {
+        FixedUpdateComponents(deltaTime, fixedStep);
+    }
+
+    public virtual void OnLateUpdate(float deltaTime)
+    {
+        LateUpdateComponents(deltaTime);
+    }
+
+    public virtual void OnRender()
+    {
+        RenderComponents();
+    }
+
+    public virtual void OnDraw()
+    {
+        DrawComponents();
+    }
+
     #region Components
 
     /// <summary>
@@ -177,6 +202,71 @@ public class GameObject : IExecutable
         }
 
         return null;
+    }
+
+    private void UpdateComponents(float dt)
+    {
+        if (components.Count > 0)
+        {
+            foreach(Component comp in components)
+            {
+                if (comp.Enabled && comp.HasInitialized)
+                {
+                    if (!comp.HasStarted)
+                        comp.OnStart();
+
+                    ((IExecutable)comp).OnUpdate(dt);
+                }
+            }
+        }
+    }
+
+    private void FixedUpdateComponents(float dt, float fixedStep)
+    {
+        if (components.Count > 0)
+        {
+            foreach(Component comp in components)
+            {
+                if(comp.Enabled && comp.HasStarted)
+                    ((IExecutable)comp).OnFixedUpdate(dt, fixedStep);
+            }
+        }
+    }
+
+    private void LateUpdateComponents(float dt)
+    {
+        if (components.Count > 0)
+        {
+            foreach(Component comp in components)
+            {
+                if(comp.Enabled && comp.HasStarted)
+                    ((IExecutable)comp).OnLateUpdate(dt);
+            }
+        }
+    }
+
+    private void RenderComponents()
+    {
+        if (components.Count > 0)
+        {
+            foreach(Component comp in components)
+            {
+                if(comp.Enabled && comp.HasStarted)
+                    ((IExecutable)comp).OnRender();
+            }
+        }
+    }
+
+    private void DrawComponents()
+    {
+        if (components.Count > 0)
+        {
+            foreach(Component comp in components)
+            {
+                if(comp.Enabled && comp.HasStarted)
+                    ((IExecutable)comp).OnDraw();
+            }
+        }
     }
     
     #endregion
