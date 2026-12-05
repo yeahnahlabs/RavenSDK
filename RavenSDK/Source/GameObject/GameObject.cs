@@ -48,6 +48,7 @@ public class GameObject : IExecutable
     #region Components Values
 
     private HashSet<Component> components = new HashSet<Component>();
+    public TransformComponent Transform { get; private set; }
     
     #endregion
 
@@ -70,7 +71,9 @@ public class GameObject : IExecutable
 
     public virtual void Initialize()
     {
+        
         HasInitialized = true;
+        Transform = AddComponent<TransformComponent>();
     }
 
     public virtual void OnStart()
