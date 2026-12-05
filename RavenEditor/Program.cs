@@ -14,12 +14,19 @@ public static class Program
     public static void Main(string[] args)
     {
         Engine engine = new Engine();
+        // Background clears to this by default
+        Engine.ClearColor = new Color(46, 46, 46, 1);           
+        
+        // Initialize the engine
         engine.Initialize(new Window(1280, 720, "Raven Editor"));
+        
+        // Load the level manager
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.LoadLevel<TestLevel>();
         }
         
+        // Start running the engine
         engine.Execute();
     }
 
@@ -37,6 +44,16 @@ public static class Program
                 TestComponent? testComp = result.GetComponent<TestComponent>();
                 if (testComp != null)
                     testComp.Transform.Position = new Vector3(600, 600, 0);
+            }
+
+            GameObject camera = CreateAndRegister<CameraComponent>();
+            if (camera != null)
+            {
+                CameraComponent? camComponent = camera.GetComponent<CameraComponent>();
+                if (camComponent != null)
+                    camComponent.SetAsRenderCamera();
+
+                camera.Transform.Position = new Vector3(0f, 10f, 10f);
             }
         }
         
@@ -56,7 +73,8 @@ public static class Program
     {
         public void OnRender()
         {
-            
+            DebugShapes.RenderGrid(10, 1f);
+            DebugShapes.RenderCubeWithWires(Vector3.Zero, Vector3.One, Color.Purple, Color.DarkPurple);
         }
     }
 }
