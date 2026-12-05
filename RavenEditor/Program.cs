@@ -31,7 +31,13 @@ public static class Program
         public override void OnStart()
         {
             base.OnStart();
-            CreateAndRegister<TestComponent>();
+            GameObject result = CreateAndRegister<TestComponent>();
+            if (result != null)
+            {
+                TestComponent? testComp = result.GetComponent<TestComponent>();
+                if (testComp != null)
+                    testComp.Transform.Position = new Vector3(600, 600, 0);
+            }
         }
         
         
@@ -48,15 +54,10 @@ public static class Program
 
     public class TestComponent : Component, IExecutable
     {
-
-        public void OnUpdate(float deltaTime)
-        {
-            Logger.Log(this, "Test Component Is Updating", Logger.LogTypeEnum.Info);
-        }
-
+        
         public void OnDraw()
         {
-            Raven.DrawText("Hello, World!", new Vector2(100, 100), 32, Color.White);
+            Raven.DrawText("Hello, World!", Transform, 32, Color.White);
         }
     }
 }

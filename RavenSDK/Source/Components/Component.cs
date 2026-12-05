@@ -12,6 +12,7 @@ public class Component : IExecutable
     /// The game object this belongs to
     /// </summary>
     public GameObject Owner { get; private set; }
+    public TransformComponent Transform => (Owner != null) ? Owner.Transform : null;
     
     
     #region Component States
