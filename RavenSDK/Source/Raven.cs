@@ -18,6 +18,11 @@ public static class Raven
     {
         Raylib.DrawText(text, (int)position.X, (int)position.Y, fontSize, color.ToRL());
     }
+
+    public static void DrawText(string text, TransformComponent transform, int fontSize, Color color)
+    {
+        Raylib.DrawText(text, (int)transform.Position.X, (int)transform.Position.Y, fontSize, color.ToRL());
+    }
     
     
     #region Console
