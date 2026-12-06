@@ -2,7 +2,7 @@
 using System.Numerics;
 using System.IO;
 using RavenSDK.Debug;
-
+using RavenSDK.Source;
 using Color = RavenSDK.Color;
 
 namespace RavenSDK;
@@ -26,6 +26,34 @@ public static class Raven
     public static void DrawText(string text, TransformComponent transform, int fontSize, Color color)
     {
         Raylib.DrawText(text, (int)transform.Position.X, (int)transform.Position.Y, fontSize, color.ToRL());
+    }
+    
+    #endregion
+    
+    
+    #region Meshes
+
+    public static void RenderMesh(MeshAsset meshAsset, Vector3 position, Vector3 rotationAxis, float rotationAngle, Vector3 scale, Color tint)
+    {
+        if (meshAsset == null || meshAsset.IsValid())
+        {
+             Logger.Log($"Raven.RenderMesh -> Failed to render. Check the mesh has loaded", Logger.LogTypeEnum.Warning);
+             return;
+        }
+        
+        
+        Raylib.DrawModelEx(meshAsset.ModelAsset, position, rotationAxis, rotationAngle, scale, tint.ToRL());
+    }
+
+    public static void RenderMesh(MeshAsset meshAsset, TransformComponent transform, Color tint)
+    {
+        if (meshAsset == null || !meshAsset.IsValid())
+        {
+            Logger.Log($"Raven.RenderMesh -> Failed to render. Check the mesh has loaded", Logger.LogTypeEnum.Warning);
+            return;
+        }
+        
+        Raylib.DrawModelEx(meshAsset.ModelAsset, transform.Position, transform.RotationAxis, transform.RotationAngle, transform.Scale, tint.ToRL());
     }
     
     #endregion
@@ -61,10 +89,10 @@ public static class Raven
         return default;
     }
 
-    public static void UnloadMesh(RavenSDK.Source.Mesh mesh)
+    public static void UnloadMesh(RavenSDK.Source.MeshAsset meshAsset)
     {
-        if(mesh != null && mesh.IsValid())
-            Raylib_cs.Raylib.UnloadModel(mesh.ModelAsset);
+        if(meshAsset != null && meshAsset.IsValid())
+            Raylib_cs.Raylib.UnloadModel(meshAsset.ModelAsset);
     }
     
     #endregion
