@@ -30,7 +30,9 @@ public class ResourceManager : Singleton<ResourceManager>
     public readonly static Dictionary<string, AssetTypeEnum> ASSET_EXTENSIONS = new Dictionary<string, AssetTypeEnum>()
     {
         [".fbx"] = AssetTypeEnum.Mesh,
-        [".obj"] = AssetTypeEnum.Audio,
+        [".obj"] = AssetTypeEnum.Mesh,
+        [".mp4"] = AssetTypeEnum.Audio,
+        [".wav"] = AssetTypeEnum.Audio,
         [".png"] = AssetTypeEnum.Sprite,
         [".tga"] = AssetTypeEnum.Sprite,
         [".psd"] = AssetTypeEnum.Sprite,
@@ -41,6 +43,7 @@ public class ResourceManager : Singleton<ResourceManager>
         [".mat"] = AssetTypeEnum.Material,
         [".lvl"] = AssetTypeEnum.Level,
         [".otf"] = AssetTypeEnum.Font,
+        [".ttf"] =  AssetTypeEnum.Font,
     };
 
     public void LoadAssetsAtPath(string startingPath)
@@ -86,9 +89,13 @@ public class ResourceManager : Singleton<ResourceManager>
             {
                 if (ASSET_EXTENSIONS.ContainsKey(Path.GetExtension(filePath)))
                 {
-                    Asset target = LoadAsset(filePath);
-                    if (target.IsValid())
+                    Asset? target = LoadAsset(filePath);
+                    if (target != null && target.IsValid())
+                    {
+                        if(LOG_WHEN_LOADED)
+                            Logger.Log(this, $"Asset [{target.AssetFileName}] loaded successfully",  Logger.LogTypeEnum.Success);
                         directoryAssets.Add(target);
+                    }
                 }
             }
             
