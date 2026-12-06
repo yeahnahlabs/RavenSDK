@@ -4,6 +4,7 @@ using System.Numerics;
 using RavenSDK;
 using RavenSDK.Debug;
 using RavenSDK.Levels;
+using RavenSDK.Source;
 
 
 namespace RavenEditor;
@@ -38,14 +39,6 @@ public static class Program
         public override void OnStart()
         {
             base.OnStart();
-            GameObject result = CreateAndRegister<TestComponent>();
-            if (result != null)
-            {
-                TestComponent? testComp = result.GetComponent<TestComponent>();
-                if (testComp != null)
-                    testComp.Transform.Position = new Vector3(600, 600, 0);
-            }
-
             GameObject camera = CreateAndRegister<CameraComponent>();
             if (camera != null)
             {
@@ -55,6 +48,29 @@ public static class Program
 
                 camera.Transform.Position = new Vector3(0f, 10f, 10f);
             }
+
+            CreateTestMesh();
+        }
+
+        private GameObject? CreateTestMesh()
+        {
+            MeshAsset asset = ResourceManager.Instance.GetAsset<MeshAsset>("Male");
+            if (asset != null)
+            {
+                GameObject meshObj = CreateAndRegister<MeshRenderer>();
+                if (meshObj != null)
+                {
+                    MeshRenderer renderer = meshObj.GetComponent<MeshRenderer>();
+                    if (renderer != null)
+                    {
+                        renderer.Mesh = asset;
+                    }
+                }
+
+                return meshObj;
+            }
+
+            return null;
         }
         
         
@@ -63,9 +79,10 @@ public static class Program
             base.OnUpdate(deltaTime);
         }
 
-        public override void OnDraw()
+        public override void OnRender()
         {
-            base.OnDraw();
+            DebugShapes.RenderGrid(10, 1f);
+            base.OnRender();
         }
     }
 
