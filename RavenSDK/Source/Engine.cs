@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Numerics;
 using RavenSDK.Levels;
+using RavenSDK.Source;
 using Raylib_cs;
 
 namespace RavenSDK;
@@ -34,7 +35,11 @@ public class Engine : Singleton<Engine>
     public Window GameWindow { get; private set; }
     
     #region Singleton
-    public LevelManager LvlManager { get; private set; } 
+    
+    public LevelManager LvlManager { get; private set; }
+
+    public ResourceManager resources { get; private set; }
+    
     #endregion
     
     public CameraComponent RenderCamera { get; set; }
@@ -58,6 +63,9 @@ public class Engine : Singleton<Engine>
 
         LvlManager = new LevelManager();
         initialized += LvlManager.Initialize;
+
+        resources = new ResourceManager();
+        initialized += () => resources.LoadAssetsAtPath(ResourceManager.AssetsPath);
         
         IsRunning = true;
         initialized?.Invoke();
