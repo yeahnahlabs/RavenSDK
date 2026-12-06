@@ -179,10 +179,10 @@ public class ResourceManager : Singleton<ResourceManager>
         switch(assetType)
         {
             case AssetTypeEnum.Mesh:
-                Mesh mesh = new Mesh(assetPath);
-                mesh.Load();
-                if (mesh.IsValid())
-                    return mesh;
+                MeshAsset meshAsset = new MeshAsset(assetPath);
+                meshAsset.Load();
+                if (meshAsset.IsValid())
+                    return meshAsset;
                 break;
         }
 
