@@ -6,16 +6,16 @@ using RavenSDK;
 
 namespace RavenSDK.Source
 {
-    public class Mesh : Asset
+    public class MeshAsset : Asset
     {
         public Raylib_cs.Model ModelAsset { get; private set; }
         
         
-        public Mesh(string path) : base(path)
+        public MeshAsset(string path) : base(path)
         {
             
         }
-        public Mesh(string path, string name) : base(path, name)
+        public MeshAsset(string path, string name) : base(path, name)
         {
         }
 
