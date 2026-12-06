@@ -1,23 +1,22 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using RavenSDK.Debug;
-using RavenSDK.Source;
+using RavenSDK;
 
 
-namespace RavenSDK
+namespace RavenSDK.Source
 {
     public class Mesh : Asset
     {
         public Raylib_cs.Model ModelAsset { get; private set; }
         
         
-        public Mesh(string path, Raylib_cs.Model modelAsset) : base(path)
+        public Mesh(string path) : base(path)
         {
-            ModelAsset = modelAsset;
+            
         }
-        public Mesh(string path, string name, Raylib_cs.Model modelAsset) : base(path, name)
+        public Mesh(string path, string name) : base(path, name)
         {
-            ModelAsset = modelAsset;
         }
 
         public override void Load()
