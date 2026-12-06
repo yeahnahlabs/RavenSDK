@@ -61,7 +61,7 @@ public static class Raven
         return default;
     }
 
-    public static void UnloadMesh(Mesh mesh)
+    public static void UnloadMesh(RavenSDK.Source.Mesh mesh)
     {
         if(mesh != null && mesh.IsValid())
             Raylib_cs.Raylib.UnloadModel(mesh.ModelAsset);
