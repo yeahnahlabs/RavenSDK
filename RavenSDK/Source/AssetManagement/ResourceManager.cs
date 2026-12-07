@@ -36,7 +36,6 @@ public class ResourceManager : Singleton<ResourceManager>
         [".png"] = AssetTypeEnum.Sprite,
         [".tga"] = AssetTypeEnum.Sprite,
         [".psd"] = AssetTypeEnum.Sprite,
-        [".fs"] = AssetTypeEnum.Shader,
         [".vs"] = AssetTypeEnum.Shader,
         [".cs"] = AssetTypeEnum.Script,
         [".styx"] = AssetTypeEnum.Script,
@@ -183,6 +182,12 @@ public class ResourceManager : Singleton<ResourceManager>
                 meshAsset.Load();
                 if (meshAsset.IsValid())
                     return meshAsset;
+                break;
+            case AssetTypeEnum.Shader:
+                ShaderAsset shader = new ShaderAsset(assetPath);
+                shader.Load();
+                if (shader.IsValid())
+                    return shader;
                 break;
         }
 

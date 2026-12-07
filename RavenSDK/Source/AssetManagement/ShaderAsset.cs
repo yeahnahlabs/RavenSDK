@@ -42,7 +42,7 @@ public class ShaderAsset : Asset
         }
 
         Shader = Raven.LoadShader(vertexPath, fragmentPath);
-        if(IsValid())
+        if(!IsValid())
             Logger.Log(this, $"Failed to load shader [{AssetFileName}]", Logger.LogTypeEnum.Error);
     }
     
