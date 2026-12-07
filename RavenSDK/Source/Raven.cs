@@ -107,7 +107,7 @@ public static class Raven
     public static void UnloadShader(ShaderAsset shaderAsset)
     {
         if(shaderAsset != null && shaderAsset.IsValid())
-            Raylib.UnloadShader(shaderAsset);
+            Raylib.UnloadShader(shaderAsset.Shader);
     }
     
     #endregion
