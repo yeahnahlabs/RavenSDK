@@ -97,6 +97,21 @@ public static class Raven
     
     #endregion
     
+    #region Shaders
+
+    public static Raylib_cs.Shader LoadShader(string vertexPath, string fragmentPath)
+    {
+        return Raylib.LoadShader(vertexPath, fragmentPath);
+    }
+
+    public static void UnloadShader(ShaderAsset shaderAsset)
+    {
+        if(shaderAsset != null && shaderAsset.IsValid())
+            Raylib.UnloadShader(shaderAsset);
+    }
+    
+    #endregion
+    
     #region Console
 
     public static void PrintInfoMessage(string message)
