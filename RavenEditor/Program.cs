@@ -17,14 +17,14 @@ public static class Program
         Engine engine = new Engine();
         // Background clears to this by default
         Engine.ClearColor = new Color(46, 46, 46, 1);           
-        
+        //Engine.ClearColor = Color.RayWhite;
         // Initialize the engine
         engine.Initialize(new Window(1280, 720, "Raven Editor"));
         
         // Load the level manager
         if (LevelManager.Instance != null)
         {
-            LevelManager.Instance.LoadLevel<TestLevel>();
+            LevelManager.Instance.LoadLevel<ShapeTesting>();
         }
         
         // Start running the engine
