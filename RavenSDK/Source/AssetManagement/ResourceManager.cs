@@ -189,13 +189,13 @@ public class ResourceManager : Singleton<ResourceManager>
         switch(assetType)
         {
             case AssetTypeEnum.Mesh:
-                MeshAsset meshAsset = new MeshAsset(GenerateID(), assetPath);
+                MeshAsset meshAsset = new MeshAsset(assetPath);
                 meshAsset.Load();
                 if (meshAsset.IsValid())
                     return meshAsset;
                 break;
             case AssetTypeEnum.Shader:
-                ShaderAsset shader = new ShaderAsset(GenerateID(), assetPath);
+                ShaderAsset shader = new ShaderAsset(assetPath);
                 shader.Load();
                 if (shader.IsValid())
                 {

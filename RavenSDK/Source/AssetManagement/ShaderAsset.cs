@@ -13,16 +13,12 @@ public class ShaderAsset : Asset
     ///  The loaded shader to use
     /// </summary>
     public Raylib_cs.Shader Shader { get; private set; }
-    
-    
 
-    public ShaderAsset(string id, string path) : base(id, path)
+
+    public ShaderAsset(string assetPath) : base(assetPath)
     {
+        
     }
-    public ShaderAsset(string id, string path, string name) : base(id, path, name)
-    {
-    }
-    
     
     
     public override void Load()

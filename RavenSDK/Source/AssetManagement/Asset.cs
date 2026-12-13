@@ -11,16 +11,26 @@ public abstract class Asset : ILoadable
 
     public MetaFile Meta { get; private set; }
 
-    public Asset(string id, string path)
+    
+    /// <summary>
+    /// Path to the asset, obtained from the meta file
+    /// </summary>
+    public string AssetPath => Meta != null ? Meta.AssetPath : "";
+    
+    /// <summary>
+    /// The ID of the asset obtained from the Meta
+    /// </summary>
+    public string ID => Meta != null ? Meta.Id : "";
+    
+    
+    
+    
+    
+
+    public Asset(string path)
     {
         AssetFileName = Path.GetFileNameWithoutExtension(path);
-        Meta = GenerateMetaFile();
-    }
-
-    public Asset(string id, string path, string name)
-    {
-        AssetFileName = name;
-        Meta = GenerateMetaFile();
+        Meta = GenerateMetaFile(path);
     }
     
 

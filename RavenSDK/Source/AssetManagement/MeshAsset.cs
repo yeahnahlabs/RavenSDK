@@ -9,14 +9,11 @@ namespace RavenSDK.Source
     public class MeshAsset : Asset
     {
         public Raylib_cs.Model ModelAsset { get; private set; }
-        
-        
-        public MeshAsset(string id, string path) : base(id, path)
+
+
+        public MeshAsset(string assetPath) : base(assetPath)
         {
             
-        }
-        public MeshAsset(string id, string path, string name) : base(id, path, name)
-        {
         }
 
         public override void Load()
