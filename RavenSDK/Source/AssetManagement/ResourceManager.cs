@@ -10,9 +10,16 @@ namespace RavenSDK.Source;
 public class ResourceManager : Singleton<ResourceManager>
 {
     private Dictionary<string, List<ILoadable>> assets = new Dictionary<string, List<ILoadable>>();
+    private List<ShaderAsset> compiledShaders = new List<ShaderAsset>();
 
     public static string AssetsPath { get; } = "Assets/";
     public readonly static bool LOG_WHEN_LOADED = true;
+
+    public event System.Action resourcesLoaded;
+    
+    
+    // ID's that have already been used
+    private static HashSet<string> usedIds = new HashSet<string>();
 
     public enum AssetTypeEnum
     {
@@ -51,6 +58,7 @@ public class ResourceManager : Singleton<ResourceManager>
         {
             Directory.CreateDirectory(startingPath);
             Logger.Log(this, "Created assets folder", Logger.LogTypeEnum.Info);
+            resourcesLoaded?.Invoke();
             return;
         }
 
@@ -106,6 +114,9 @@ public class ResourceManager : Singleton<ResourceManager>
             // checked now
             dirsToCheck.RemoveAt(0);
         }
+
+
+        resourcesLoaded?.Invoke();
     }
 
     /// <summary>
@@ -178,21 +189,43 @@ public class ResourceManager : Singleton<ResourceManager>
         switch(assetType)
         {
             case AssetTypeEnum.Mesh:
-                MeshAsset meshAsset = new MeshAsset(assetPath);
+                MeshAsset meshAsset = new MeshAsset(GenerateID(), assetPath);
                 meshAsset.Load();
                 if (meshAsset.IsValid())
                     return meshAsset;
                 break;
             case AssetTypeEnum.Shader:
-                ShaderAsset shader = new ShaderAsset(assetPath);
+                ShaderAsset shader = new ShaderAsset(GenerateID(), assetPath);
                 shader.Load();
                 if (shader.IsValid())
+                {
+                    compiledShaders.Add(shader);
                     return shader;
+                }
                 break;
         }
 
 
         return null;
+    }
+
+    
+    /// <summary>
+    /// Generates the ID for an asset
+    /// </summary>
+    /// <returns>The assets ID</returns>
+    private string GenerateID()
+    {
+        while (true)
+        {
+            string target = System.Guid.NewGuid().ToString();
+            if (usedIds.Contains(target))
+                continue;
+
+            return target;
+        }
+
+        return "";
     }
 
 }

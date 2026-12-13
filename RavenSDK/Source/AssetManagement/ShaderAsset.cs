@@ -16,10 +16,10 @@ public class ShaderAsset : Asset
     
     
 
-    public ShaderAsset(string path) : base(path)
+    public ShaderAsset(string id, string path) : base(id, path)
     {
     }
-    public ShaderAsset(string path, string name) : base(path, name)
+    public ShaderAsset(string id, string path, string name) : base(id, path, name)
     {
     }
     

@@ -11,6 +11,12 @@ namespace RavenSDK.Levels
 
         public bool HasStarted { get; private set; } = false;
 
+        /// <summary>
+        /// The manager that renders the component
+        /// based on the shader
+        /// </summary>
+        public RenderManager Renderers { get; private set; }
+
         public virtual void OnStart()
         {
             HasStarted = true;

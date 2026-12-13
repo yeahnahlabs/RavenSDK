@@ -4,6 +4,11 @@ namespace RavenSDK.Source;
 
 public abstract class Asset : ILoadable
 {
+    
+    /// <summary>
+    /// The ID of the asset
+    /// </summary>
+    public string ID { get; }
     /// <summary>
     /// Name of the file
     /// </summary>
@@ -15,16 +20,18 @@ public abstract class Asset : ILoadable
     public string AssetPath { get; }
 
 
-    public Asset(string path)
+    public Asset(string id, string path)
     {
         AssetFileName = Path.GetFileNameWithoutExtension(path);
         AssetPath = path;
+        ID = id;
     }
 
-    public Asset(string path, string name)
+    public Asset(string id, string path, string name)
     {
         AssetFileName = name;
         AssetPath = path;
+        ID = id;
     }
     
 
