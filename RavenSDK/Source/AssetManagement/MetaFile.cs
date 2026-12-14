@@ -72,6 +72,8 @@ public class MetaFile
                 lineData.Add($"{key}:{GetValueString(value)}");
             }
         }
+        
+        File.WriteAllLines(ReplaceAssetPathExt(AssetPath), lineData);
     }
 
     public string GetValueString(object target)
