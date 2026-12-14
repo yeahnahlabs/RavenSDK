@@ -3,6 +3,8 @@ using System.Numerics;
 using RavenSDK.Levels;
 using RavenSDK.Source;
 using Raylib_cs;
+using rlImGui_cs;
+using ImGuiNET;
 
 namespace RavenSDK;
 
@@ -16,7 +18,9 @@ public class Engine : Singleton<Engine>
     public event Action<float>? lateUpdating;
     public event Action? rendering;
     public event Action drawing;
-
+    public event Action? guiCalled;
+    
+    
     public event Action exiting;
     
     /// <summary>
@@ -66,6 +70,7 @@ public class Engine : Singleton<Engine>
 
         resources = new ResourceManager();
         initialized += () => resources.LoadAssetsAtPath(ResourceManager.AssetsPath);
+        rlImGui.Setup(true, true);
         
         IsRunning = true;
         initialized?.Invoke();
@@ -93,6 +98,10 @@ public class Engine : Singleton<Engine>
             }
 
             drawing?.Invoke();
+
+            rlImGui.Begin();
+            guiCalled?.Invoke();
+            rlImGui.End();
             
             Raylib.EndDrawing();
         }

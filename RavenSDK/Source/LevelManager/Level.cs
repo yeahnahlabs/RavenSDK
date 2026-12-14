@@ -7,7 +7,7 @@ namespace RavenSDK.Levels
 {
     public class Level : IExecutable
     {
-        private HashSet<GameObject> levelObjects = new HashSet<GameObject>();
+        protected HashSet<GameObject> levelObjects = new HashSet<GameObject>();
 
         public bool HasStarted { get; private set; } = false;
 

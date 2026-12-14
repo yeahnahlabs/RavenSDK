@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using RavenSDK;
 using RavenSDK.Debug;
+using RavenSDK.GUI;
 
 
 namespace RavenSDK.Levels;
@@ -11,6 +12,7 @@ public class LevelManager : Singleton<LevelManager>
     /// List of all the levels that are active
     /// </summary>
     private List<Level> levels = new List<Level>();
+    private List<GUILevel> guis = new List<GUILevel>();
     public bool DisableSingleLevelOnly { get; set; } = false;
 
     public event Action<Level> levelLoaded;
@@ -26,6 +28,7 @@ public class LevelManager : Singleton<LevelManager>
             engine.lateUpdating += OnLateUpdate;
             engine.rendering += OnRender;
             engine.drawing += OnDraw;
+            engine.guiCalled += OnGUI;
             engine.exiting += ClearEvents;
         }
     }
@@ -40,6 +43,18 @@ public class LevelManager : Singleton<LevelManager>
                     level.OnStart();
                 
                 level.OnUpdate(deltaTime);
+            }
+        }
+
+
+        // TODO: Maybe found a better way to handle this
+        // TODO: We dont want to keep updating obecjts that start
+        if (guis.Count > 0)
+        {
+            foreach(GUILevel gui in guis)
+            {
+                if (!gui.HasStarted)
+                    gui.OnStart();
             }
         }
     }
@@ -78,7 +93,7 @@ public class LevelManager : Singleton<LevelManager>
                     level.OnRender();
             }
         }
-    }
+    }   
 
     private void OnDraw()
     {
@@ -92,16 +107,31 @@ public class LevelManager : Singleton<LevelManager>
         }
     }
 
+    private void OnGUI()
+    {
+        foreach(GUILevel gui in guis)
+        {
+            if(gui.HasStarted)
+                gui.OnGUI();
+        }
+    }
+
 
     public bool LoadLevel(Level level)
     {
+        
         if (!DisableSingleLevelOnly && HasLevelLoaded(level.GetType()))
         {
             Logger.Log(this, "Cannot load a level type multiple times", Logger.LogTypeEnum.Error);
             return false;
         }
         
-        levels.Add(level);
+        if(level is GUILevel gui)
+            guis.Add(gui);
+        else 
+            levels.Add(level);
+        
+        
         ((IExecutable)level).Initialize();
         levelLoaded?.Invoke(level);
         return true;
@@ -109,14 +139,24 @@ public class LevelManager : Singleton<LevelManager>
 
     public T LoadLevel<T>() where T : Level, new()
     {
+        // Handle multi loading
         if (!DisableSingleLevelOnly && HasLevelLoaded(typeof(T)))
         {
             Logger.Log(this, "Cannot load a level type multiple times", Logger.LogTypeEnum.Error);
             return null;
         }
 
+        // Create the target level
         T target = new T();
-        levels.Add(target);
+        
+        
+        // Add its scene list
+        if(target is  GUILevel gui)
+            guis.Add(gui);
+        else
+            levels.Add(target);
+        
+        // Initialize
         ((IExecutable)target).Initialize();
         levelLoaded?.Invoke(target);
         return target;
@@ -126,7 +166,11 @@ public class LevelManager : Singleton<LevelManager>
     {
         if (HasLevelLoaded(level))
         {
-            levels.Remove(level);
+            if (level is GUILevel gui)
+                guis.Remove(gui);
+            else
+                levels.Remove(level);
+            
             ((IExecutable)level).OnDestroy();
             levelUnloaded?.Invoke(level);
             return true;
@@ -141,7 +185,13 @@ public class LevelManager : Singleton<LevelManager>
         Level? target = GetLevel<T>();
         if (target != null)
         {
-            levels.Remove(target);
+            
+            if (target is GUILevel gui)
+                guis.Remove(gui);
+            else
+                levels.Remove(target);
+            
+            
             ((IExecutable)target).OnDestroy();
             levelUnloaded?.Invoke(target);
             return true;
@@ -157,6 +207,13 @@ public class LevelManager : Singleton<LevelManager>
         {
             foreach(Level level in levels)
                 if (level is T target)
+                    return target;
+        }
+
+        if (guis.Count > 0)
+        {
+            foreach(GUILevel gui in guis)
+                if (gui is T target)
                     return target;
         }
 

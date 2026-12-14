@@ -1,10 +1,14 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Numerics;
+using RavenEditor.Core;
 using RavenSDK;
 using RavenSDK.Debug;
+using RavenSDK.GUI;
 using RavenSDK.Levels;
 using RavenSDK.Source;
+using Component = RavenSDK.Component;
 
 
 namespace RavenEditor;
@@ -25,6 +29,7 @@ public static class Program
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.LoadLevel<ShapeTesting>();
+            LevelManager.Instance.LoadLevel<TestGUI>();
         }
         
         // Start running the engine
@@ -92,6 +97,19 @@ public static class Program
         {
             DebugShapes.RenderGrid(10, 1f);
             DebugShapes.RenderCubeWithWires(Vector3.Zero, Vector3.One, Color.Purple, Color.DarkPurple);
+        }
+    }
+
+    public class TestGUI : GUILevel
+    {
+        public override void OnStart()
+        {
+            base.OnStart();
+            GUIObject guiObject = new GUIObject();
+            RegisterGameObject(guiObject);
+
+            GUIObject top = new TopToolbar();
+            RegisterGameObject(top);
         }
     }
 }
