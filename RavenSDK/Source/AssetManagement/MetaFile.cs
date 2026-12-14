@@ -195,4 +195,39 @@ public class MetaFile
 
         return data;
     }
+
+    /// <summary>
+    /// Checks if the key exist in this meta file
+    /// </summary>
+    /// <param name="key">The key to find</param>
+    /// <returns>True if the key exist, otherwise false</returns>
+    public bool HasKey(string key)
+        => data.ContainsKey(key);
+
+    /// <summary>
+    /// Gets the object value of the given key
+    /// </summary>
+    /// <param name="key">Key to get the value of</param>
+    /// <returns>Reference to the object</returns>
+    public object? GetValue(string key)
+        => data.ContainsKey(key) ? data[key] : null;
+    
+    /// <summary>
+    /// Gets the value as the given type if
+    /// the key exist
+    /// </summary>
+    /// <param name="key">The key to the property</param>
+    /// <typeparam name="T">The type of property to return</typeparam>
+    /// <returns>The value of the key as the given type</returns>
+    public T? GetValue<T>(string key)
+    {
+        if (!data.ContainsKey(key))
+            return default;
+
+        object targetValue = data[key];
+        if (targetValue is T result)
+            return result;
+
+        return default;
+    }
 }
