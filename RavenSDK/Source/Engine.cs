@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using RavenSDK.Levels;
 using RavenSDK.Source;
 using Raylib_cs;
@@ -105,5 +106,21 @@ public class Engine : Singleton<Engine>
             
             Raylib.EndDrawing();
         }
+        
+        rlImGui.Shutdown();
+        exiting?.Invoke();
+        Raylib.CloseWindow();
+    }
+
+    protected void QuitEngine()
+    {
+        IsRunning = false;
+    }
+
+    public static void Quit()
+    {
+        Engine engine = Engine.Instance;
+        if (engine != null)
+            engine.QuitEngine();
     }
 }

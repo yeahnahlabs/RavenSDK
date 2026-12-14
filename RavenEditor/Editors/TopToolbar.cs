@@ -46,7 +46,7 @@ public class TopToolbar : GUIObject
 
                 if (ImGui.MenuItem("Exit"))
                 {
-                    
+                    Engine.Quit();
                 }
 
                 ImGui.EndMenu();
