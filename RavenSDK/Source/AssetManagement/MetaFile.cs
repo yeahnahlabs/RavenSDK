@@ -48,6 +48,25 @@ public class MetaFile
             WriteToFile();
     }
 
+    /// <summary>
+    /// Changes the value of the given key
+    /// </summary>
+    /// <param name="key">The key of the value</param>
+    /// <param name="value">The updated value</param>
+    /// <param name="writeToFile">True to write the changes to file</param>
+    public void ChangeKeyValue(string key, object value, bool writeToFile = true)
+    {
+        if (!data.ContainsKey(key))
+        {
+            Logger.Log(this, $"Key {key} doesn't exist", Logger.LogTypeEnum.Warning);
+            return;
+        }
+
+        data[key] = value;
+        if (writeToFile)
+            WriteToFile();
+    }
+
     public void RemoveData(string key, bool writeToFile = true)
     {
         if (!data.ContainsKey(key))
