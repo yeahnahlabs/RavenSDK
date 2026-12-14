@@ -17,7 +17,11 @@ public class ShaderAsset : Asset
 
     public ShaderAsset(string assetPath) : base(assetPath)
     {
-        
+        if (Meta != null)
+        {
+            Meta.AddData("fragShader", AssetPath.Replace(".vs", ".fs"));
+            Meta.AddData("vertShader", AssetPath);
+        }
     }
     
     
