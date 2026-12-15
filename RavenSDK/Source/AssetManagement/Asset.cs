@@ -22,10 +22,6 @@ public abstract class Asset : ILoadable
     /// </summary>
     public string ID => Meta != null ? Meta.Id : "";
     
-    
-    
-    
-    
 
     public Asset(string path)
     {

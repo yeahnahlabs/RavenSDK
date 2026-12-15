@@ -24,12 +24,21 @@ public class DefaultEditor : GUIObject
     /// The name of the editor
     /// </summary>
     public string EditorName { get; set; }
-    
+
+    public override void Initialize()
+    {
+        base.Initialize();
+    }
+
     public override void OnGUI()
     {
-        base.OnGUI();
+       OnGUI(ImGuiWindowFlags.None);
+    }
+
+    public virtual void OnGUI(ImGuiWindowFlags flags)
+    {
         ValidateFont();
-        ImGui.Begin(EditorName);
+        ImGui.Begin(EditorName, flags);
         if (DefaultFont != null)
             ImGui.PushFont(DefaultFont.ImGUIFont);
     }

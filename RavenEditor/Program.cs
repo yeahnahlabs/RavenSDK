@@ -32,7 +32,7 @@ public static class Program
         // Load the level manager
         if (LevelManager.Instance != null)
         {
-            LevelManager.Instance.LoadLevel<ShapeTesting>();
+            LevelManager.Instance.LoadLevel<LevelEditor>();
             //LevelManager.Instance.LoadLevel<TestGUI>();
             LevelManager.Instance.LoadLevel<CoreEditorGroup>();
         }
@@ -49,38 +49,8 @@ public static class Program
         public override void OnStart()
         {
             base.OnStart();
-            GameObject camera = CreateAndRegister<CameraComponent>();
-            if (camera != null)
-            {
-                CameraComponent? camComponent = camera.GetComponent<CameraComponent>();
-                if (camComponent != null)
-                    camComponent.SetAsRenderCamera();
-
-                camera.Transform.Position = new Vector3(0f, 10f, 10f);
-            }
-
-            CreateTestMesh();
-        }
-
-        private GameObject? CreateTestMesh()
-        {
-            MeshAsset asset = ResourceManager.Instance.GetAsset<MeshAsset>("Male");
-            if (asset != null)
-            {
-                GameObject meshObj = CreateAndRegister<MeshRenderer>();
-                if (meshObj != null)
-                {
-                    MeshRenderer renderer = meshObj.GetComponent<MeshRenderer>();
-                    if (renderer != null)
-                    {
-                        renderer.Mesh = asset;
-                    }
-                }
-
-                return meshObj;
-            }
-
-            return null;
+            
+            
         }
         
         
@@ -93,15 +63,6 @@ public static class Program
         {
             DebugShapes.RenderGrid(10, 1f);
             base.OnRender();
-        }
-    }
-
-    public class TestComponent : Component, IExecutable
-    {
-        public void OnRender()
-        {
-            DebugShapes.RenderGrid(10, 1f);
-            DebugShapes.RenderCubeWithWires(Vector3.Zero, Vector3.One, Color.Purple, Color.DarkPurple);
         }
     }
 
