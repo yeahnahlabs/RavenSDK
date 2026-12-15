@@ -18,6 +18,7 @@ public class ResourceManager : Singleton<ResourceManager>
     public event System.Action resourcesLoaded;
     
     
+    
     // ID's that have already been used
     private static HashSet<string> usedIds = new HashSet<string>();
 
