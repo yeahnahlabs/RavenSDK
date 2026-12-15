@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
 using RavenSDK;
 using ImGuiNET;
+using RavenSDK.Debug;
 using RavenSDK.GUI;
 using RavenSDK.Levels;
+using RavenSDK.Source;
 
 
 namespace RavenEditor.Core;
@@ -10,11 +12,27 @@ namespace RavenEditor.Core;
 
 public class TopToolbar : GUIObject
 {
+    public FontAsset DefaultFont { get; set; }
+
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        DefaultFont = ResourceManager.Instance.GetAsset<FontAsset>("Roboto-Regular");
+        if(DefaultFont == null)
+            Logger.Log(this, "Failed to locate the defaUlt font", Logger.LogTypeEnum.Warning);
+    }
+
     public override void OnGUI()
     {
         base.OnGUI();
 
         //ImGui.Begin("Toolbar", ImGuiWindowFlags.MenuBar);
+
+        if (DefaultFont != null)
+        {
+            ImGui.PushFont(DefaultFont.ImGUIFont);
+        }
         
         if (ImGui.BeginMainMenuBar())
         {
@@ -124,8 +142,11 @@ public class TopToolbar : GUIObject
             
             ImGui.EndMainMenuBar();
         }
-        
-        
+
+        if (DefaultFont != null)
+        {
+            ImGui.PopFont();
+        }
         //ImGui.End();
     }
 }

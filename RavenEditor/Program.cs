@@ -19,6 +19,10 @@ public static class Program
     public static void Main(string[] args)
     {
         Engine engine = new Engine();
+        
+        // Manage the fonts
+        //FontManager fontManager = new FontManager();
+        //engine.initialized += fontManager.Initialize;
         // Background clears to this by default
         Engine.ClearColor = new Color(46, 46, 46, 1);           
         //Engine.ClearColor = Color.RayWhite;
