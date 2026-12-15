@@ -29,7 +29,8 @@ public static class Program
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.LoadLevel<ShapeTesting>();
-            LevelManager.Instance.LoadLevel<TestGUI>();
+            //LevelManager.Instance.LoadLevel<TestGUI>();
+            LevelManager.Instance.LoadLevel<CoreEditorGroup>();
         }
         
         // Start running the engine
