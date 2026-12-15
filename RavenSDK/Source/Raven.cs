@@ -61,6 +61,45 @@ public static class Raven
     #region Asset Loading
 
     /// <summary>
+    /// Loads the font at the given path
+    /// </summary>
+    /// <param name="path">Path to the font</param>
+    /// <returns>The raylib font asset</returns>
+    public static Font LoadFont(string path)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                return default;
+
+            Raylib_cs.Font font = Raylib.LoadFont(path);
+            if (font.GlyphCount == 0)
+            {
+                Logger.Log("Raven", $"Failed to load font at path [{path}]", Logger.LogTypeEnum.Error);
+                return default;
+            }
+
+            return font;
+        } catch(System.Exception e)
+        {
+            Logger.Log("Raven", e.Message, Logger.LogTypeEnum.Error);
+        }
+
+        return default;
+    }
+
+    
+    /// <summary>
+    /// Unloads a loaded font asset
+    /// </summary>
+    /// <param name="fontAsset">Asset to unload</param>
+    public static void UnloadFont(RavenSDK.Source.FontAsset fontAsset)
+    {
+        if(fontAsset.IsValid())
+            Raylib.UnloadFont(fontAsset.LoadedFont);
+    }
+
+    /// <summary>
     /// Loads the model at the given path
     /// </summary>
     /// <param name="path">Path to the model</param>
