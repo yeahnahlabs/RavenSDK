@@ -238,5 +238,25 @@ public class ResourceManager : Singleton<ResourceManager>
         return "";
     }
 
+    /// <summary>
+    /// Gets a list of all the assets of the given type
+    /// </summary>
+    /// <typeparam name="T">Type of asset to get</typeparam>
+    /// <returns>List of the assets, of the given type</returns>
+    public List<T> GetAssets<T>() where T : Asset
+    {
+        List<T> result = new List<T>();
+        if (assets != null && assets.Count > 0)
+        {
+            foreach(ILoadable asset in assets.Values)
+            {
+                if(asset is T target)
+                    result.Add(target);
+            }
+        }
+
+        return result;
+    }
+
 }
 
