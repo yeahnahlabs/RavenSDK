@@ -9,6 +9,8 @@ namespace RavenSDK.Levels
     {
         protected HashSet<GameObject> levelObjects = new HashSet<GameObject>();
 
+        public GameObject[] LevelObjects => levelObjects.ToArray();
+
         public bool HasStarted { get; private set; } = false;
 
         /// <summary>
