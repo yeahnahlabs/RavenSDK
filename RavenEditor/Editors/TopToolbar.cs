@@ -2,6 +2,7 @@
 using RavenSDK;
 using ImGuiNET;
 using RavenSDK.GUI;
+using RavenSDK.Levels;
 
 
 namespace RavenEditor.Core;
@@ -55,7 +56,19 @@ public class TopToolbar : GUIObject
             {
                 if (ImGui.MenuItem("Hierarchy"))
                 {
-                    
+                    if (!LevelHierarchy.IsInstanceOpen)
+                    {
+                        LevelManager lm = LevelManager.Instance;
+                        if (lm != null)
+                        {
+                            CoreEditorGroup? coreEditor = lm.GetLevel<CoreEditorGroup>();
+                            if (coreEditor != null)
+                            {
+                                LevelHierarchy hierarchyOb = new LevelHierarchy();
+                                hierarchyOb.SetActiveLevel(lm.FocusedLevel);
+                            }
+                        }
+                    }
                 }
 
                 if (ImGui.MenuItem("Asset Browser"))
