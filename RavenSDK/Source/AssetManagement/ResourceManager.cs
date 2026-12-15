@@ -16,7 +16,7 @@ public class ResourceManager : Singleton<ResourceManager>
     public readonly static bool LOG_WHEN_LOADED = true;
 
     public event System.Action resourcesLoaded;
-    
+    public event System.Action<FontAsset> fontLoaded;
     
     
     // ID's that have already been used
@@ -202,6 +202,15 @@ public class ResourceManager : Singleton<ResourceManager>
                 {
                     compiledShaders.Add(shader);
                     return shader;
+                }
+                break;
+            case AssetTypeEnum.Font:
+                FontAsset fontAsset = new FontAsset(assetPath);
+                fontAsset.Load();
+                if (fontAsset.IsValid())
+                {
+                    fontLoaded?.Invoke(fontAsset);
+                    return fontAsset;
                 }
                 break;
         }
