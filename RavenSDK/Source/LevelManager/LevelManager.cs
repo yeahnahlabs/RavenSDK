@@ -15,6 +15,8 @@ public class LevelManager : Singleton<LevelManager>
     private List<GUILevel> guis = new List<GUILevel>();
     public bool DisableSingleLevelOnly { get; set; } = false;
 
+    public Level FocusedLevel { get; private set; } = null;
+
     public event Action<Level> levelLoaded;
     public event Action<Level> levelUnloaded;
 
@@ -125,11 +127,18 @@ public class LevelManager : Singleton<LevelManager>
             Logger.Log(this, "Cannot load a level type multiple times", Logger.LogTypeEnum.Error);
             return false;
         }
-        
-        if(level is GUILevel gui)
+
+        if (level is GUILevel gui)
+        {
             guis.Add(gui);
-        else 
+        }
+        else
+        {
+            bool isFocus = levels.Count == 0;
             levels.Add(level);
+            if (isFocus)
+                FocusedLevel = level;
+        }
         
         
         ((IExecutable)level).Initialize();
@@ -151,10 +160,17 @@ public class LevelManager : Singleton<LevelManager>
         
         
         // Add its scene list
-        if(target is  GUILevel gui)
+        if (target is GUILevel gui)
+        {
             guis.Add(gui);
+        }
         else
+        {
+            bool isFocus = levels.Count == 0;
             levels.Add(target);
+            if (isFocus)
+                FocusedLevel = target;
+        }
         
         // Initialize
         ((IExecutable)target).Initialize();
@@ -167,9 +183,19 @@ public class LevelManager : Singleton<LevelManager>
         if (HasLevelLoaded(level))
         {
             if (level is GUILevel gui)
+            {
                 guis.Remove(gui);
+            }
             else
+            {
+                if (level == FocusedLevel)
+                    FocusedLevel = null;
+                
                 levels.Remove(level);
+
+                if (levels.Count > 0)
+                    FocusedLevel = levels[0];
+            }
             
             ((IExecutable)level).OnDestroy();
             levelUnloaded?.Invoke(level);
