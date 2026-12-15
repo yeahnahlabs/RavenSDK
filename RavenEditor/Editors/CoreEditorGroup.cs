@@ -12,13 +12,11 @@ public class CoreEditorGroup : GUILevel
     public override void OnStart()
     {
         base.OnStart();
-        CreateGUIObject<TopToolbar>();
-    }
+        
+        GameObject toolbar = EditorFactory.CreateTopNav();
+        RegisterGameObject(toolbar);
 
-    public T CreateGUIObject<T>() where T : GUIObject, new()
-    {
-        T target = new T();
-        RegisterGameObject(target);
-        return target;
+        GameObject hierarchy = EditorFactory.CreateLevelHierarchy();
+        RegisterGameObject(hierarchy);
     }
 }

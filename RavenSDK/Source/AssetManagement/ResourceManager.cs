@@ -11,6 +11,7 @@ public class ResourceManager : Singleton<ResourceManager>
 {
     private Dictionary<string, List<ILoadable>> assets = new Dictionary<string, List<ILoadable>>();
     private List<ShaderAsset> compiledShaders = new List<ShaderAsset>();
+    private List<FontAsset> fonts = new List<FontAsset>();
 
     public static string AssetsPath { get; } = "Assets/";
     public readonly static bool LOG_WHEN_LOADED = true;
@@ -209,6 +210,7 @@ public class ResourceManager : Singleton<ResourceManager>
                 fontAsset.Load();
                 if (fontAsset.IsValid())
                 {
+                    fonts.Add(fontAsset);
                     fontLoaded?.Invoke(fontAsset);
                     return fontAsset;
                 }
@@ -258,5 +260,7 @@ public class ResourceManager : Singleton<ResourceManager>
         return result;
     }
 
+    public FontAsset GetFont(string assetName)
+        => fonts.FirstOrDefault(i => i.AssetFileName == assetName);
 }
 

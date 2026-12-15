@@ -9,10 +9,5 @@ public class GUIObject : GameObject, IExecutable
 {
     public virtual void OnGUI()
     {
-        if (ImGui.Begin("Raven SDK"))
-        {
-            ImGui.Text("Raven SDK Begins");
-        }
-        ImGui.End();
     }
 }

@@ -19,7 +19,6 @@ namespace RavenEditor
         public override void OnGUI()
         {
             base.OnGUI();
-            ImGui.Begin("Level Hierarchy");
 
             if (ActiveLevel != null)
             {
@@ -32,9 +31,10 @@ namespace RavenEditor
                         ImGui.TextColored(new Vector4(targetClr.R, targetClr.G, targetClr.B, targetClr.A), go.Name);
                     }
                 }
+                
             }
             
-            ImGui.End();
+            EndEditor();
         }
 
         public override void Initialize()
