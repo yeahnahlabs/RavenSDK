@@ -54,6 +54,13 @@ public class ResourceManager : Singleton<ResourceManager>
         [".ttf"] =  AssetTypeEnum.Font,
     };
 
+    public ResourceManager()
+    {
+        Engine engine = Engine.Instance;
+        if (engine != null)
+            engine.exiting += UnloadAllAssets;
+    }
+
     public void LoadAssetsAtPath(string startingPath)
     {
         if (!Directory.Exists(startingPath))
@@ -246,6 +253,10 @@ public class ResourceManager : Singleton<ResourceManager>
                     loadable.Unload();
             }
         }
+
+        assets.Clear();
+        compiledShaders.Clear();
+        fonts.Clear();
     }
 
     
