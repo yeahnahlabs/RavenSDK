@@ -1,4 +1,5 @@
-﻿using Raylib = Raylib_cs.Raylib;
+﻿using System.Numerics;
+using Raylib = Raylib_cs.Raylib;
 
 namespace RavenSDK;
 
@@ -8,6 +9,8 @@ public struct Color
     public byte G;
     public byte B;
     public byte A;
+    
+    public Vector4 ColorVector => new Vector4(R, G, B, A);
 
     // Example - Color.RED instead of RED
     // Custom raylib color palette for amazing visuals
