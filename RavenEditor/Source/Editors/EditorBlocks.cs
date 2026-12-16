@@ -3,13 +3,15 @@ using System.Diagnostics;
 using RavenSDK;
 using RavenSDK.GUI; 
 using ImGuiNET;
-
+using System.Numerics;
 
 namespace RavenEditor;
 
 
 public static class EditorBlocks
 {
+    public readonly static float PANEL_PADDING_LEFT = 20f;
+    public readonly static float PANEL_PADDING_DOWN = 30f;
     public struct MenuItemData
     {
         public string MenuItem { get; set; }
@@ -32,6 +34,21 @@ public static class EditorBlocks
         public string MenuName;
         public List<MenuItemData> menuItems;
         
+    }
+
+
+    /// <summary>
+    /// Builds a button
+    /// </summary>
+    /// <param name="label"></param>
+    /// <param name="selected"></param>
+    public static void BuildButton(string label, Action selected)
+    {
+        float windowWidth = ImGui.GetWindowWidth();
+        if (ImGui.Button(label, new Vector2(windowWidth - PANEL_PADDING_LEFT, 0)))
+        {
+            selected?.Invoke();
+        }
     }
 
     /// <summary>
