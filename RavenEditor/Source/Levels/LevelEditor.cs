@@ -4,6 +4,7 @@ using RavenSDK.GUI;
 using RavenSDK.Levels;
 using ImGuiNET;
 using System.Numerics;
+using RavenSDK.Debug;
 
 
 namespace RavenEditor.Tools.Levels;
@@ -23,5 +24,12 @@ public class LevelEditor : Level, IExecutable
 
             camera.Transform.Position = new Vector3(0f, 10f, 10f);
         }
+    }
+
+    public override void OnRender()
+    {
+        base.OnRender();
+        
+        DebugShapes.RenderGrid(100, 1);
     }
 }
