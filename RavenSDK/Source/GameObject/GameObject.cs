@@ -35,7 +35,6 @@ public class GameObject : IExecutable
     /// <summary>
     /// Game object this is a child of
     /// </summary>
-    [Export]
     public GameObject? Parent { get; protected set; }
     
     /// <summary>
@@ -46,7 +45,6 @@ public class GameObject : IExecutable
     /// <summary>
     /// Getter for the children
     /// </summary>
-    [Export]
     public GameObject[] Children => children.ToArray();
     
     #endregion
