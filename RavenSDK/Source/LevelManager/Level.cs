@@ -5,7 +5,7 @@ using RavenSDK;
 
 namespace RavenSDK.Levels
 {
-    public class Level : IExecutable
+    public class Level : IExecutable, ILoadable
     {
         protected HashSet<GameObject> levelObjects = new HashSet<GameObject>();
 
@@ -242,6 +242,18 @@ namespace RavenSDK.Levels
             }
 
             return result;
+        }
+        public void Load()
+        {
+        }
+        public void Unload()
+        {
+            
+        }
+
+        public static Level BuildLevel(string rmlFilePath)
+        {
+            return LevelParse.ReadLevelFile(rmlFilePath);
         }
     }
 }
