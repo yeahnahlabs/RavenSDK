@@ -6,7 +6,7 @@ using ImGuiNET;
 using System.Numerics;
 
 
-namespace RavenEditor;
+namespace RavenEditor.Tools.Levels;
 
 
 public class LevelEditor : Level, IExecutable
