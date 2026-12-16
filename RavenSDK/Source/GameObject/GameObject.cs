@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using RavenSDK.Debug;
 using RavenSDK.Levels;
+using RavenSDK.RML;
 
 namespace RavenSDK;
 
@@ -10,15 +11,18 @@ public class GameObject : IExecutable
     /// <summary>
     /// The ID of the game object
     /// </summary>
+    [Export]
     public string  ObjectId { get; }
     
     /// <summary>
     /// The name of the game object
     /// </summary>
+    [Export]
     public string Name { get; set; }
 
     #region Game State
 
+    [Export]
     public bool IsActive { get; protected set; } = true;
     public bool HasStarted { get; private set; }
     public bool HasInitialized { get; private set; }
@@ -31,6 +35,7 @@ public class GameObject : IExecutable
     /// <summary>
     /// Game object this is a child of
     /// </summary>
+    [Export]
     public GameObject? Parent { get; protected set; }
     
     /// <summary>
@@ -41,6 +46,7 @@ public class GameObject : IExecutable
     /// <summary>
     /// Getter for the children
     /// </summary>
+    [Export]
     public GameObject[] Children => children.ToArray();
     
     #endregion
