@@ -219,7 +219,7 @@ public class GameObject : IExecutable
     {
         if (components.Count > 0)
         {
-            foreach(Component comp in components)
+            foreach(Component comp in components.ToList())
             {
                 if (comp.Enabled && comp.HasInitialized)
                 {
@@ -236,7 +236,7 @@ public class GameObject : IExecutable
     {
         if (components.Count > 0)
         {
-            foreach(Component comp in components)
+            foreach(Component comp in components.ToList())
             {
                 if(comp.Enabled && comp.HasStarted)
                     ((IExecutable)comp).OnFixedUpdate(dt, fixedStep);
@@ -248,7 +248,7 @@ public class GameObject : IExecutable
     {
         if (components.Count > 0)
         {
-            foreach(Component comp in components)
+            foreach(Component comp in components.ToList())
             {
                 if(comp.Enabled && comp.HasStarted)
                     ((IExecutable)comp).OnLateUpdate(dt);
@@ -260,7 +260,7 @@ public class GameObject : IExecutable
     {
         if (components.Count > 0)
         {
-            foreach(Component comp in components)
+            foreach(Component comp in components.ToList())
             {
                 if(comp.Enabled && comp.HasStarted)
                     ((IExecutable)comp).OnRender();
@@ -272,7 +272,7 @@ public class GameObject : IExecutable
     {
         if (components.Count > 0)
         {
-            foreach(Component comp in components)
+            foreach(Component comp in components.ToList())
             {
                 if(comp.Enabled && comp.HasStarted)
                     ((IExecutable)comp).OnDraw();
@@ -318,4 +318,21 @@ public class GameObject : IExecutable
     }
     
     #endregion
+
+    public virtual List<string> CreateObjectData()
+    {
+        string childObjects = "";
+        foreach(GameObject child in children)
+            childObjects += $"{child.ObjectId},";
+        
+        
+        return new List<string>()
+        {
+            $"ID:{ObjectId}",
+            $"Name:{Name}",
+            $"Parent:{Parent.ObjectId}",
+            $"Children:[{childObjects}]",
+            $"IsActive:[{IsActive}",
+        };
+    }
 }

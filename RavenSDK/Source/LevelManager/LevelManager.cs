@@ -39,7 +39,7 @@ public class LevelManager : Singleton<LevelManager>
     {
         if (levels.Count > 0)
         {
-            foreach(Level level in levels)
+            foreach(Level level in levels.ToList())
             {
                 if (!level.HasStarted)
                     level.OnStart();
@@ -53,7 +53,7 @@ public class LevelManager : Singleton<LevelManager>
         // TODO: We dont want to keep updating obecjts that start
         if (guis.Count > 0)
         {
-            foreach(GUILevel gui in guis)
+            foreach(GUILevel gui in guis.ToList())
             {
                 if (!gui.HasStarted)
                     gui.OnStart();
@@ -65,7 +65,7 @@ public class LevelManager : Singleton<LevelManager>
     {
         if (levels.Count > 0)
         {
-            foreach(Level level in levels)
+            foreach(Level level in levels.ToList())
             {
                 if(level.HasStarted)
                     level.OnFixedUpdate(deltaTime, fixedStep);
@@ -77,7 +77,7 @@ public class LevelManager : Singleton<LevelManager>
     {
         if (levels.Count > 0)
         {
-            foreach(Level level in levels)
+            foreach(Level level in levels.ToList())
             {
                 if(level.HasStarted)
                     level.OnLateUpdate(deltaTime);
@@ -89,7 +89,7 @@ public class LevelManager : Singleton<LevelManager>
     {
         if (levels.Count > 0)
         {
-            foreach(Level level in levels)
+            foreach(Level level in levels.ToList())
             {
                 if (level.HasStarted)
                     level.OnRender();
@@ -101,7 +101,7 @@ public class LevelManager : Singleton<LevelManager>
     {
         if (levels.Count > 0)
         {
-            foreach(Level level in levels)
+            foreach(Level level in levels.ToList())
             {
                 if (level.HasStarted)
                     level.OnDraw();
@@ -111,10 +111,13 @@ public class LevelManager : Singleton<LevelManager>
 
     private void OnGUI()
     {
-        foreach(GUILevel gui in guis)
+        if (guis.Count > 0)
         {
-            if(gui.HasStarted)
-                gui.OnGUI();
+            foreach(GUILevel gui in guis.ToList())
+            {
+                if(gui.HasStarted)
+                    gui.OnGUI();
+            }
         }
     }
 

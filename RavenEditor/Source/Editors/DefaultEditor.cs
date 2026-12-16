@@ -32,7 +32,7 @@ public class DefaultEditor : GUIObject
 
     public override void OnGUI()
     {
-       OnGUI(ImGuiWindowFlags.None);
+        OnGUI(ImGuiWindowFlags.None);
     }
 
     public virtual void OnGUI(ImGuiWindowFlags flags)

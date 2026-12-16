@@ -17,16 +17,21 @@ public class LevelObjectEditor : DefaultEditor
     public override void OnGUI()
     {
         base.OnGUI();
-        if (ImGui.Begin(Target != null ? Target.Name : "NULL"))
+        if (Target != null)
         {
-            
+            if (ImGui.InputText("Name", ref targetObjectName, 32))
+            {
+                
+            }
         }
-
-        ImGui.End();
+        
+        
+        EndEditor();
     }
 
     public void SetLevelObject(GameObject obj)
     {
         Target = obj;
+        targetObjectName = Target.Name;
     }
 }

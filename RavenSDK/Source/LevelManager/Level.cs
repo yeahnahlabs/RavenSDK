@@ -28,7 +28,7 @@ namespace RavenSDK.Levels
         {
             if (levelObjects.Count > 0)
             {
-                foreach(GameObject obj in levelObjects)
+                foreach(GameObject obj in levelObjects.ToList())
                 {
                     if (obj.HasInitialized && obj.IsActive)
                     {
@@ -45,7 +45,7 @@ namespace RavenSDK.Levels
         {
             if (levelObjects.Count > 0)
             {
-                foreach(GameObject go in levelObjects)
+                foreach(GameObject go in levelObjects.ToList())
                 {
                     if(go.IsActive && go.HasStarted)
                         go.OnFixedUpdate(deltaTime, fixedStep);
@@ -57,7 +57,7 @@ namespace RavenSDK.Levels
         {
             if (levelObjects.Count > 0)
             {
-                foreach(GameObject go in levelObjects)
+                foreach(GameObject go in levelObjects.ToList())
                 {
                     if(go.IsActive && go.HasStarted)
                         go.OnLateUpdate(deltaTime);
@@ -69,7 +69,7 @@ namespace RavenSDK.Levels
         {
             if (levelObjects.Count > 0)
             {
-                foreach(GameObject go in levelObjects)
+                foreach(GameObject go in levelObjects.ToList())
                 {
                     if (go.IsActive && go.HasStarted)
                         go.OnRender();
@@ -81,7 +81,7 @@ namespace RavenSDK.Levels
         {
             if (levelObjects.Count > 0)
             {
-                foreach(GameObject go in levelObjects)
+                foreach(GameObject go in levelObjects.ToList())
                 {
                     if (go.IsActive && go.HasStarted)
                         go.OnDraw();
