@@ -205,6 +205,9 @@ namespace RavenSDK.Levels
         
         public GameObject[] FindGameObjectsByName(string name)
             => levelObjects.Where(go => go.Name == name).ToArray();
+        
+        public T? FindFirstObjectAs<T>() where T : GameObject
+            => levelObjects.FirstOrDefault(go => go is T) as T;
 
         public T? FindFirstComponent<T>() where T : Component
         {

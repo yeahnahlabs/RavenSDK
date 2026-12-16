@@ -5,6 +5,7 @@ using RavenSDK.Debug;
 using RavenSDK.GUI;
 using RavenSDK.Levels;
 using RavenSDK.Source;
+using RavenEditor.Tools.Levels;
 
 
 namespace RavenEditor.Core;

@@ -3,9 +3,10 @@ using RavenEditor.Core;
 using RavenSDK;
 using RavenSDK.GUI;
 using RavenSDK.Source;
+using RavenEditor.Tools.Levels;
 
 
-namespace RavenEditor
+namespace RavenEditor.Tools
 {
     public static class EditorFactory
     {
@@ -21,6 +22,13 @@ namespace RavenEditor
             LevelHierarchy hierarchy = new LevelHierarchy();
             hierarchy.EditorName = "Hierarchy";
             return hierarchy;
+        }
+
+        public static GameObject CreateObjectInspector()
+        {
+            ObjectInspector inspector = new ObjectInspector();
+            inspector.EditorName = "Inspector";
+            return inspector;
         }
     }
 }
