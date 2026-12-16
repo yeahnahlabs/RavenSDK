@@ -34,6 +34,7 @@ public class ResourceManager : Singleton<ResourceManager>
         Material,
         Level,
         Meta,
+        RavenML
     }
 
     public readonly static Dictionary<string, AssetTypeEnum> ASSET_EXTENSIONS = new Dictionary<string, AssetTypeEnum>()
@@ -52,6 +53,9 @@ public class ResourceManager : Singleton<ResourceManager>
         [".lvl"] = AssetTypeEnum.Level,
         [".otf"] = AssetTypeEnum.Font,
         [".ttf"] =  AssetTypeEnum.Font,
+        [".meta"] = AssetTypeEnum.Meta,
+        [".rml"] = AssetTypeEnum.RavenML,
+        [".lvl"] = AssetTypeEnum.Level,
     };
 
     public ResourceManager()
