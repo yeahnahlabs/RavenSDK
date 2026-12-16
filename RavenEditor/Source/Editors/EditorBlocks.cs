@@ -52,6 +52,30 @@ public static class EditorBlocks
     }
 
     /// <summary>
+    /// Builds the button to the given size
+    /// </summary>
+    /// <param name="label">The label of the button</param>
+    /// <param name="size">The size of the button</param>
+    /// <param name="selected">The action to perform when the button is selected</param>
+    /// <param name="applyLeftOffset">True to apply padding to the button</param>
+    public static void BuildButton(string label, Vector2 size, Action selected, bool applyLeftOffset = true)
+    {
+        if (applyLeftOffset)
+        {
+            size = new Vector2
+            {
+                X = size.X - PANEL_PADDING_LEFT,
+                Y = size.Y
+            };
+        }
+
+        if (ImGui.Button(label, size))
+        {
+            selected?.Invoke();
+        }
+    }
+
+    /// <summary>
     /// Builds a menu bar from the given data
     /// !!== YOU MUST HAVE ImGui.BeginMenuBar(..., ImGui.WindowFlags.Menu
     /// </summary>
