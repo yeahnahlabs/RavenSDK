@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Numerics;
 using RavenEditor.Core;
+using RavenEditor.Tools.Levels;
 using RavenSDK;
 using RavenSDK.Debug;
 using RavenSDK.GUI;
