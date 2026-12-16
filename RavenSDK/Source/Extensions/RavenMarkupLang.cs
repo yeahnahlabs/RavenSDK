@@ -82,6 +82,9 @@ public static class RavenMarkupLang
         if(value is Vector4 v4)
             return $"{label}:{v4.X}, {v4.Y}, {v4.Z}, {v4.W}";
 
+        if (value is GameObject go)
+            return $"{label}:id({go.ObjectId})";
+
         if (value is bool b)
         {
             if (b)
