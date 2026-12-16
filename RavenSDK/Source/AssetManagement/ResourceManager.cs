@@ -180,6 +180,20 @@ public class ResourceManager : Singleton<ResourceManager>
         return result;
     }
 
+    public HashSet<ILoadable> GetAllLoadables()
+    {
+        HashSet<ILoadable> loadables = new HashSet<ILoadable>();
+        foreach(var dir in assets.Keys)
+        {
+            foreach(var loadable in assets[dir])
+            {
+                loadables.Add(loadable);
+            }
+        }
+
+        return loadables;
+    }
+
     /// <summary>
     /// Handles loading a new asset
     /// </summary>
@@ -219,6 +233,19 @@ public class ResourceManager : Singleton<ResourceManager>
 
 
         return null;
+    }
+
+    public void UnloadAllAssets()
+    {
+        HashSet<ILoadable> loadables = GetAllLoadables();
+        if (loadables.Count > 0)
+        {
+            foreach(var loadable in loadables)
+            {
+                if (loadable != null)
+                    loadable.Unload();
+            }
+        }
     }
 
     
